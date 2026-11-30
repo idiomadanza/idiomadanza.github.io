@@ -1,6 +1,6 @@
 {
   "_hinweis": "Fakten aus dem Vault (/opt/SecondBrain, Stammdaten.md + Termine). Aendern, wenn sich der Verein aendert — dann prueft die CI die Seite gegen diese Werte.",
-  "stand": "2026-11-12",
+  "stand": "2026-11-30",
   "trainerCount": 9,
   "departed": [
     "Nalini",
@@ -16,11 +16,8 @@
     "Tschauder": "Nachname von Anna Tschauder, Austritt 09.11.2026 (Bestätigung Stephan, 12.11.2026)",
     "Chris": "Kündigung 20.09.2026 (Stammdaten.md)"
   },
-  "upcomingWorkshopTexts": [
-    "27.–29.11.2026",
-    "The Class",
-    "Mittelstufe–Fortgeschritten"
-  ],
+  "upcomingWorkshopTexts": [],
+  "_belege_upcomingWorkshopTexts": "BailaBachata Weekend 27.–29.11.2026 ist vorbei und wurde entfernt (t_11e99d03, 30.11.2026); aktuell kein kommender Workshop bekannt. Liste füllen, sobald ein Termin beschlossen ist.",
   "allowedStartDates": [
     "12. Januar 2027"
   ],

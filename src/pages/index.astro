@@ -32,7 +32,13 @@ const team = (await getCollection('team')).sort((a, b) => {
 });
 const trainerAnzahl = team.length;
 
-const workshop = (await getCollection('workshops')).find((w) => w.data.featured) ?? (await getCollection('workshops'))[0];
+// Nur kommende Workshops ausliefern: Datum aus startDate (ISO), Vergleich gegen den
+// Build-Tag in Europe/Berlin. Vergangene Termine erzeugen sonst Falschaussagen auf der Seite.
+const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+const kommendeWorkshops = (await getCollection('workshops'))
+  .filter((w) => w.data.startDate.slice(0, 10) >= heute)
+  .sort((a, b) => a.data.startDate.localeCompare(b.data.startDate));
+const workshop = kommendeWorkshops.find((w) => w.data.featured) ?? kommendeWorkshops[0];
 
 const stimmen = (await getCollection('testimonials')).filter((t) =>
   ['Jorge Escalona (Korke)', 'Susy K.'].includes(t.data.name),
