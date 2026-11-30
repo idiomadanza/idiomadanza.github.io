@@ -68,9 +68,22 @@ const testimonialsCollection = defineCollection({
   })
 });
 
+// Datierte Hinweise (z. B. Kursausfälle). Werden nur gerendert, solange das
+// Build-Datum zwischen `von` und `bis` liegt (Filter in Hinweisbalken.astro).
+const hinweiseCollection = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/hinweise' }),
+  schema: z.object({
+    von: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'ISO-Datum YYYY-MM-DD'),
+    bis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'ISO-Datum YYYY-MM-DD'),
+    text: z.string(),
+    seiten: z.array(z.enum(['kurse', 'schedule'])).default(['kurse'])
+  })
+});
+
 export const collections = {
   'team': teamCollection,
   'workshops': workshopsCollection,
   'blog': blogCollection,
   'testimonials': testimonialsCollection,
+  'hinweise': hinweiseCollection,
 };

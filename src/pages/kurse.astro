@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import Hinweisbalken from '../components/Hinweisbalken.astro';
 
 const workshopsDocs = await getCollection('workshops');
 const workshops = workshopsDocs.map(doc => doc.data);
@@ -121,6 +122,9 @@ const workshopSchema = workshops.map(w => ({
       </p>
     </div>
   </section>
+
+  <!-- Hinweisbalken: datierte Hinweise (z. B. Kursausfall), Filter im Component -->
+  <Hinweisbalken seite="kurse" />
 
   {/* KONZEPT */}
   <section class="bg-brand-surface px-[clamp(20px,5vw,80px)] py-[clamp(56px,8vw,112px)]">
