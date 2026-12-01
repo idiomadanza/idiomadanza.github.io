@@ -6,8 +6,13 @@ import Icon from '../components/Icon.astro';
 
 import actionImg from '../assets/images/about/action.png';
 
+// Nur kommende Workshops ausliefern (Build-Tag in Europe/Berlin); Datumsquelle ist startDate (ISO).
+const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
 const workshopsDocs = await getCollection('workshops');
-const workshops = workshopsDocs.map(doc => doc.data);
+const workshops = workshopsDocs
+  .map(doc => doc.data)
+  .filter(w => w.startDate.slice(0, 10) >= heute)
+  .sort((a, b) => a.startDate.localeCompare(b.startDate));
 
 const siteUrl = "https://idiomadanza.de";
 
@@ -15,7 +20,7 @@ const eventSchema = workshops.map(w => ({
   "@type": "Event",
   "name": w.title,
   "description": w.description,
-  "startDate": w.date,
+  "startDate": w.startDate,
   "location": { "@type": "Place", "name": w.location, "address": { "@type": "PostalAddress", "addressLocality": "Regensburg", "addressCountry": "DE" } },
   "organizer": { "@type": "Organization", "name": "Idiomadanza e.V.", "url": siteUrl },
   "performer": { "@type": "Person", "name": w.instructor },
@@ -29,8 +34,10 @@ const eventSchema = workshops.map(w => ({
   title="Workshops & Intensives | Bachata & Salsa in Regensburg – Idiomadanza e.V."
   description="Bachata & Salsa Workshops in Regensburg: Intensive Trainingseinheiten, Boot Camps und Privatstunden bei Idiomadanza e.V. Jetzt Ticket sichern!"
 >
-  <!-- Event Schema for Agentic SEO -->
-  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": eventSchema })} />
+  <!-- Event Schema for Agentic SEO (nur wenn ein kommender Workshop existiert) -->
+  {eventSchema.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": eventSchema })} />
+  )}
   {/* HERO */}
   <section class="bg-brand-ink px-[clamp(20px,5vw,80px)] pb-[clamp(32px,4vw,56px)] pt-[clamp(40px,6vw,88px)]">
     <div class="mx-auto flex max-w-[1280px] flex-col gap-7">
@@ -116,6 +123,12 @@ const eventSchema = workshops.map(w => ({
             </div>
           </article>
         ))}
+        {workshops.length === 0 && (
+          <p class="rounded-3xl border border-brand-paper/15 bg-brand-surface px-[clamp(22px,3vw,32px)] py-[clamp(28px,4vw,40px)] text-[17px] leading-relaxed text-brand-paper/85 md:col-span-2">
+            Aktuell sind keine Workshops geplant — neue Termine kündigen wir hier und über{" "}
+            <a href="https://instagram.com/idiomadanza" target="_blank" rel="noopener noreferrer" class="text-brand-gold underline underline-offset-4 hover:text-brand-gold-soft">Instagram</a> an.
+          </p>
+        )}
       </div>
 
       {/* PRIVATSTUNDEN */}
