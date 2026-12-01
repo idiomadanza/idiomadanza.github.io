@@ -1,0 +1,45 @@
+---
+// Datierter Hinweis (z. B. Kursausfall). Zeigt alle Einträge aus der Collection
+// `hinweise`, bei denen das Build-Datum (Europe/Berlin) zwischen `von` und `bis`
+// liegt und die die aktuelle Seite in `seiten` nennen.
+//
+// Build-Zeit = Merge-Zeit: Netlify baut bei jedem Merge neu, es gibt keine
+// Staging-Stufe. Ein abgelaufener Hinweis verschwindet also erst mit dem
+// nächsten Merge/Build — nicht von selbst um Mitternacht.
+import { getCollection } from 'astro:content';
+
+interface Props {
+  seite: 'kurse' | 'schedule';
+}
+
+const { seite } = Astro.props;
+
+// Build-Tag in Europe/Berlin, Format YYYY-MM-DD (gleiches Muster wie schedule.astro)
+const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+
+const hinweise = (await getCollection('hinweise'))
+  .map((eintrag) => eintrag.data)
+  .filter((h) => h.von <= heute && heute <= h.bis && h.seiten.includes(seite))
+  .sort((a, b) => a.von.localeCompare(b.von));
+---
+
+{
+  hinweise.length > 0 && (
+    <aside aria-label="Aktuelle Hinweise" class="border-y-2 border-brand-rose bg-brand-ink">
+      {/* bg-brand-rose/10 liegt bewusst auf einer deckenden Fläche (brand-ink):
+          so ist der Kontrast unabhängig von Grundschema (hell/dunkel) stabil. */}
+      <div class="bg-brand-rose/10 px-[clamp(20px,5vw,80px)] py-6">
+        <div class="mx-auto flex max-w-[1280px] flex-col gap-3">
+          {hinweise.map((h) => (
+            <p class="text-[clamp(17px,1.5vw,20px)] font-semibold leading-relaxed text-brand-paper">
+              <span class="mr-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-rose-bright">
+                Hinweis
+              </span>
+              {h.text}
+            </p>
+          ))}
+        </div>
+      </div>
+    </aside>
+  )
+}
