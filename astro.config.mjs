@@ -13,6 +13,12 @@ export default defineConfig({
   image: {
     formats: ['avif', 'webp'],
   },
+  build: {
+    // Das eine globale Stylesheet inline legen: sonst blockiert es den ersten
+    // Render (Lighthouse mobil ~510 ms). Die CSP erlaubt das seit
+    // netlify.toml style-src 'self' 'unsafe-inline'.
+    inlineStylesheets: 'always',
+  },
   vite: {
     plugins: [tailwindcss()],
     build: {
