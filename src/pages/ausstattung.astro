@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Ausstattung & Vorteile | Idiomadanza e.V."
+  description="Was du zum Tanzen brauchst, wie Mitglieder beim Schuhkauf sparen (Kooperation Dancing Queens) und wie du ein Vereins-Shirt bekommst."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Ausstattung & Vorteile",
+    "description": "Was du zum Tanzen brauchst, Mitglieder-Rabatt auf Tanzschuhe und Vereins-Shirts.",
+    "url": "https://idiomadanza.de/ausstattung",
+    "inLanguage": "de",
+    "publisher": { "@type": "Organization", "name": "Idiomadanza e.V." }
+  })} />
+
+  {/* HERO */}
+  <section class="bg-brand-ink px-[clamp(20px,5vw,80px)] pb-[clamp(32px,4vw,56px)] pt-[clamp(40px,6vw,88px)]">
+    <div class="mx-auto flex max-w-[1280px] flex-col gap-7">
+      <p class="text-sm font-bold uppercase tracking-[0.14em] text-brand-gold">Für Mitglieder</p>
+      <h1 class="font-display text-[clamp(42px,6.8vw,96px)] font-extrabold leading-[0.94] tracking-[-0.03em] text-brand-paper">
+        Aus<span class="text-brand-gold">stattung</span>
+      </h1>
+      <p class="max-w-[44ch] text-[clamp(18px,1.6vw,22px)] text-brand-paper/85">
+        Was du zum Tanzen wirklich brauchst — und wo Mitglieder sparen
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-brand-paper px-[clamp(20px,5vw,80px)] py-[clamp(48px,7vw,96px)] text-brand-ink">
+    <div class="mx-auto flex max-w-[860px] flex-col gap-12">
+
+      <p class="text-[clamp(19px,1.7vw,23px)] leading-relaxed text-brand-line">
+        Zum Anfangen brauchst du keine Ausrüstung: bequeme Schuhe und etwas Wasser reichen.
+        Wer regelmäßig tanzt, kommt irgendwann an den Punkt, an dem Tanzschuhe den Unterschied
+        machen — dafür gibt es einen Vorteil für Mitglieder.
+      </p>
+
+      <section class="flex flex-col gap-4">
+        <h2 class="font-display text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.02em]">Tanzschuhe: Kooperation mit Dancing Queens</h2>
+        <p class="text-[17px] leading-relaxed text-brand-line">
+          Über unseren Vereinslink erhalten Mitglieder einen exklusiven Rabatt auf Tanzschuhe —
+          passend für neue Schuhe zum Jahresstart oder als Geschenk.
+        </p>
+        <div class="rounded-3xl bg-white p-6">
+          <p class="leading-relaxed">
+            <strong class="block font-bold">Vereinslink</strong>
+            <a href="https://www.dancing-queens.com/idiomadanza" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-rose underline underline-offset-4">dancing-queens.com/idiomadanza</a>
+            <span class="mt-4 block"><strong class="font-bold">Promocode:</strong> IDIOMADANZA</span>
+          </p>
+        </div>
+        <p class="text-[15px] leading-relaxed text-brand-line">
+          Der Rabatt gilt für Vereinsmitglieder. Der Promocode wird bei der Bestellung angegeben.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class="font-display text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.02em]">Vereins-Shirts</h2>
+        <p class="text-[17px] leading-relaxed text-brand-line">
+          Wer ein T-Shirt mit dem Idiomadanza-Logo möchte, bringt ein eigenes Shirt zu den
+          Dienstagskursen mit — wir lassen es gesammelt bedrucken. So bleibt die Größe deine
+          und der Aufwand klein.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class="font-display text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.02em]">Zum Start reicht wenig</h2>
+        <ul class="flex list-none flex-col gap-3 p-0 text-[17px] leading-relaxed text-brand-line">
+          <li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2 size-2.5 shrink-0 rounded-full bg-brand-rose"></span>Bequeme Schuhe, in denen du dich sicher bewegst</li>
+          <li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2 size-2.5 shrink-0 rounded-full bg-brand-rose"></span>Etwas Wasser</li>
+          <li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2 size-2.5 shrink-0 rounded-full bg-brand-rose"></span>Kleidung, in der du dich wohlfühlst — besondere Ausrüstung ist nicht nötig</li>
+          <li class="flex items-start gap-3"><span aria-hidden="true" class="mt-2 size-2.5 shrink-0 rounded-full bg-brand-rose"></span>Ein fester Tanzpartner ist nicht erforderlich</li>
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class="font-display text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.02em]">Fragen zur Ausstattung?</h2>
+        <p class="text-[17px] leading-relaxed text-brand-line">
+          Schreib uns über das <a href="/kontakt/" class="font-bold text-brand-rose underline underline-offset-4">Kontaktformular</a> —
+          wir antworten auch auf die praktischen Fragen: welche Schuhe für welchen Belag, wann
+          sich Tanzschuhe lohnen und was zum ersten Kurs mitzubringen ist.
+        </p>
+      </section>
+
+    </div>
+  </section>
+</Layout>
