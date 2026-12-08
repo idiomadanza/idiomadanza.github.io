@@ -4,13 +4,13 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="Ausstattung & Vorteile | Idiomadanza e.V."
-  description="Was du zum Tanzen brauchst, wie Mitglieder beim Schuhkauf sparen (Kooperation Dancing Queens) und wie du ein Vereins-Shirt bekommst."
+  description="Tanzschuhe und Dance Sneakers mit Mitglieder-Rabatt bei Dancing Queens, Vereins-Shirts und was du zum ersten Kurs wirklich brauchst."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Ausstattung & Vorteile",
-    "description": "Was du zum Tanzen brauchst, Mitglieder-Rabatt auf Tanzschuhe und Vereins-Shirts.",
+    "description": "Tanzschuhe mit Mitglieder-Rabatt, Vereins-Shirts und Startausrüstung.",
     "url": "https://idiomadanza.de/ausstattung",
     "inLanguage": "de",
     "publisher": { "@type": "Organization", "name": "Idiomadanza e.V." }
@@ -24,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
         Aus<span class="text-brand-gold">stattung</span>
       </h1>
       <p class="max-w-[44ch] text-[clamp(18px,1.6vw,22px)] text-brand-paper/85">
-        Was du zum Tanzen wirklich brauchst — und wo Mitglieder sparen
+        Tanzschuhe, Vereins-Shirts und was du zum Start wirklich brauchst
       </p>
     </div>
   </section>
@@ -32,27 +32,27 @@ import Layout from '../layouts/Layout.astro';
   <section class="bg-brand-paper px-[clamp(20px,5vw,80px)] py-[clamp(48px,7vw,96px)] text-brand-ink">
     <div class="mx-auto flex max-w-[860px] flex-col gap-12">
 
-      <p class="text-[clamp(19px,1.7vw,23px)] leading-relaxed text-brand-line">
-        Zum Anfangen brauchst du keine Ausrüstung: bequeme Schuhe und etwas Wasser reichen.
-        Wer regelmäßig tanzt, kommt irgendwann an den Punkt, an dem Tanzschuhe den Unterschied
-        machen — dafür gibt es einen Vorteil für Mitglieder.
-      </p>
-
       <section class="flex flex-col gap-4">
-        <h2 class="font-display text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.02em]">Tanzschuhe: Kooperation mit Dancing Queens</h2>
+        <h2 class="font-display text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.02em]">Tanzen bis zum letzten Song</h2>
+        <p class="text-[clamp(19px,1.7vw,23px)] leading-relaxed text-brand-line">
+          Als Idiomadanza-Community bekommst du bei Dancing Queens 15.– Rabatt auf Tanzschuhe und
+          SMOVE Dance Sneakers.
+        </p>
         <p class="text-[17px] leading-relaxed text-brand-line">
-          Über unseren Vereinslink erhalten Mitglieder einen exklusiven Rabatt auf Tanzschuhe —
-          passend für neue Schuhe zum Jahresstart oder als Geschenk.
+          Ob Kurs, Social oder Weihnachtsparty: Mit dem richtigen Schuh drehst du leichter und
+          tanzt bequem bis zum letzten Song. Über 45'000 Tänzer:innen in 80 Ländern tanzen schon
+          mit Dancing Queens.
         </p>
         <div class="rounded-3xl bg-white p-6">
           <p class="leading-relaxed">
-            <strong class="block font-bold">Vereinslink</strong>
-            <a href="https://www.dancing-queens.com/idiomadanza" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-rose underline underline-offset-4">dancing-queens.com/idiomadanza</a>
-            <span class="mt-4 block"><strong class="font-bold">Promocode:</strong> IDIOMADANZA</span>
+            <strong class="block font-bold">Code: IDIOMADANZA</strong>
+            <a href="https://www.dancing-queens.com/idiomadanza" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block font-bold text-brand-rose underline underline-offset-4">www.dancing-queens.com/idiomadanza</a>
+            <span class="mt-4 block text-[15px] text-brand-line">Mindestbestellwert 100.–</span>
           </p>
         </div>
         <p class="text-[15px] leading-relaxed text-brand-line">
-          Der Rabatt gilt für Vereinsmitglieder. Der Promocode wird bei der Bestellung angegeben.
+          Warum sich Tanzschuhe lohnen, steht im Beitrag
+          <a href="/blog/warum-tanzschuhe/" class="font-bold text-brand-rose underline underline-offset-4">„Warum du Tanzschuhe brauchst"</a>.
         </p>
       </section>
 
