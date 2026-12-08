@@ -27,6 +27,6 @@ Nicht alle mögen Absatz oder klassische Tanzschuhe. Die SMOVE Dance Sneakers se
 
 ## Dein Vorteil als Idiomadanza-Mitglied
 
-Mit dem Code **IDIOMADANZA** bekommst du 15.– Rabatt bei Dancing Queens: [www.dancing-queens.com/idiomadanza](https://www.dancing-queens.com/idiomadanza) (Mindestbestellwert 100.–).
+Mit dem Code **IDIOMADANZA** bekommst du 15 € Rabatt bei Dancing Queens: [www.dancing-queens.com/idiomadanza](https://www.dancing-queens.com/idiomadanza) (Mindestbestellwert 100 €).
 
 Alle Angaben zum Vorteil und zu den Schuhen findest du auch auf der Seite [Ausstattung](/ausstattung/).
