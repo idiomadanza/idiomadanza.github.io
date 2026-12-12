@@ -25,7 +25,7 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://statistic.idiomadanza.de; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://statistic.idiomadanza.de https://script.google.com https://script.googleusercontent.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://statistic.idiomadanza.de; style-src 'self' 'unsafe-inline'; style-src-attr 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; img-src 'self' data: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://statistic.idiomadanza.de https://script.google.com https://script.googleusercontent.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'"
 
 # ─── Cache-Control for static assets (Performance / Web Vitals) ─
 [[headers]]
