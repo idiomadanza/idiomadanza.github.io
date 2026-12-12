@@ -20,6 +20,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self), interest-cohort=()"
+    # Neu 12.12.2026 (Security-Audit): Isolierung gegen fremde Fenster/Kontexte.
+    # COEP bewusst NICHT: require-corp bricht api.qrserver.com und die OpenStreetMap-Karte.
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
     Content-Security-Policy = "default-src 'self'; script-src 'self' https://statistic.idiomadanza.de; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://statistic.idiomadanza.de https://script.google.com https://script.googleusercontent.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'"
 
 # ─── Cache-Control for static assets (Performance / Web Vitals) ─
@@ -38,4 +43,7 @@
   for = "/aushaenge.json"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+    # CORP-Ausnahme: die Mitglieder-App (app.idiomadanza.de) liest diese Datei cross-origin.
+    # Der globale CORP=same-origin oben würde sie sonst für no-cors-Zugriffe sperren.
+    Cross-Origin-Resource-Policy = "cross-origin"
     Cache-Control = "public, max-age=300"
