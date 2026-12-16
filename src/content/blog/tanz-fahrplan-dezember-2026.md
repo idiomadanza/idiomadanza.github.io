@@ -25,3 +25,9 @@ Am **Dienstag, 22. Dezember, ab 18:00 Uhr** feiern wir im **Fortuna, Isarstraße
 **An diesem Abend finden keine Kurse statt** – der Dienstag gehört komplett der Feier.
 
 Wir freuen uns auf die letzten Stunden des Jahres.
+
+## Wie es weitergeht
+
+Nach den Weihnachtsferien starten die Kurse wieder am **Dienstag, 12. Januar 2027**. Wer neu einsteigen
+möchte: die Foundations-Reihe beginnt an diesem Tag von vorn –
+[alle Termine und Inhalte zum Anfänger-Einstieg im Januar 2027](/blog/anfaenger-einstieg-januar-2027/).
