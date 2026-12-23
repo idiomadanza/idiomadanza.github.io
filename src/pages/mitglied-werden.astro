@@ -232,13 +232,35 @@ import SafeMail from '../components/ui/SafeMail.astro';
     const feedback = document.getElementById('form-feedback');
     const btnText = document.getElementById('btn-text');
     const btnSpinner = document.getElementById('btn-spinner');
-    const submitBtn = document.getElementById('submit-btn');
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
 
     // Google Apps Script Web App URL
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzTlgkYGZfD_i1hNZTIHOaW7An2SVWiKDDqWY2UF4S7XNo9lMwAYhaBeuMTtRW9Gk1E/exec';
 
+    const SUBMIT_TIMEOUT_MS = 20000;
+    const CONTACT_MAIL = 'mail@idiomadanza.de';
+
+    // Sperrt jeden weiteren Submit, solange einer läuft bzw. nach bestätigtem Erfolg.
+    let submitting = false;
+
+    const showFeedback = (kind: 'success' | 'error', html: string) => {
+      if (!feedback) return;
+      feedback.classList.remove('hidden', 'bg-green-500/10', 'text-green-500', 'bg-red-500/10', 'text-red-500');
+      feedback.classList.add('block', kind === 'success' ? 'bg-green-500/10' : 'bg-red-500/10');
+      feedback.classList.add(kind === 'success' ? 'text-green-500' : 'text-red-500');
+      feedback.innerHTML = html;
+    };
+
+    const errorMessage = (reason: string) =>
+      `${reason} Dein Antrag ist <strong>nicht</strong> bei uns eingegangen. Bitte schreib uns über das ` +
+      `<a href="/kontakt/" class="font-bold underline underline-offset-4">Kontaktformular</a> oder an ` +
+      `<a href="mailto:${CONTACT_MAIL}" class="font-bold underline underline-offset-4">${CONTACT_MAIL}</a>.`;
+
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      // Kein zweiter Request: Doppelklick, Enter-Taste oder Re-Submit nach Erfolg.
+      if (submitting) return;
 
       // Honeypot Check
       const botField = (document.getElementById('bot-field') as HTMLInputElement)?.value;
@@ -246,7 +268,8 @@ import SafeMail from '../components/ui/SafeMail.astro';
         // Silent bot detection - return without submitting
         return;
       }
-      
+
+      submitting = true;
       feedback?.classList.add('hidden');
       if (submitBtn) (submitBtn as HTMLButtonElement).disabled = true;
       btnSpinner?.classList.remove('hidden');
@@ -258,34 +281,48 @@ import SafeMail from '../components/ui/SafeMail.astro';
       // Timestamp hinzufügen
       data.timestamp = new Date().toLocaleString('de-DE');
 
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+
       try {
-        // Wir senden die Daten als JSON an das Google Apps Script
-        // Da wir kein CORS Problem in der Cloud haben wollen, nutzen wir den Redirect-Handler von Apps Script
+        // mode 'cors' (Standard) statt 'no-cors': nur so ist die Statuszeile der Antwort
+        // lesbar. Bewusst KEIN Content-Type-Header — der Browser schickt text/plain,
+        // das ist ein "simple request" ohne Preflight; Apps Script antwortet nach dem
+        // 302 auf script.googleusercontent.com mit CORS-Freigabe.
         const response = await fetch(WEB_APP_URL, {
           method: 'POST',
-          mode: 'no-cors', // Apps Script antwortet mit 302 auf script.googleusercontent.com
-          cache: 'no-cache',
-          // Kein Content-Type-Header: in no-cors darf der Browser ihn nicht setzen
-          body: JSON.stringify(data)
+          body: JSON.stringify(data),
+          signal: controller.signal
         });
 
-        // Bei no-cors erhalten wir keine richtige Response, daher gehen wir bei Erfolg davon aus
-        feedback?.classList.remove('hidden', 'bg-red-500/10', 'text-red-500');
-        feedback?.classList.add('bg-green-500/10', 'text-green-500', 'block');
-        if (feedback) feedback.textContent = 'Vielen Dank! Dein Mitgliedsantrag wurde erfolgreich übermittelt. Wir melden uns in Kürze bei dir.';
-        
+        // Erfolgsmeldung ausschließlich nach bestätigter 2xx-Antwort.
+        if (!response.ok) {
+          showFeedback('error', errorMessage(`Die Übermittlung ist fehlgeschlagen (Fehler ${response.status}).`));
+          if (btnText) btnText.textContent = 'Erneut versuchen';
+          if (submitBtn) submitBtn.disabled = false;
+          submitting = false;
+          return;
+        }
+
+        showFeedback('success', 'Vielen Dank! Dein Mitgliedsantrag wurde erfolgreich übermittelt. Wir melden uns in Kürze bei dir.');
+
         form.reset();
         if (btnText) btnText.textContent = 'Antrag erfolgreich!';
-        btnSpinner?.classList.add('hidden');
+        // `submitting` bleibt true und der Button deaktiviert: kein zweiter Request.
 
-      } catch (_err) {
-        feedback?.classList.remove('hidden', 'bg-green-500/10', 'text-green-500');
-        feedback?.classList.add('bg-red-500/10', 'text-red-500', 'block');
-        if (feedback) feedback.textContent = 'Es gab ein Problem. Bitte versuche es später erneut oder kontaktiere uns direkt.';
-        
+      } catch (err) {
+        // Netzabbruch, Timeout oder nicht bestätigte Antwort — nie als Erfolg werten.
+        const aborted = (err as Error)?.name === 'AbortError';
+        showFeedback('error', errorMessage(aborted
+          ? 'Die Übermittlung hat zu lange gedauert.'
+          : 'Die Übermittlung ist fehlgeschlagen.'));
+
         if (btnText) btnText.textContent = 'Erneut versuchen';
+        if (submitBtn) submitBtn.disabled = false;
+        submitting = false;
+      } finally {
+        window.clearTimeout(timer);
         btnSpinner?.classList.add('hidden');
-        if (submitBtn) (submitBtn as HTMLButtonElement).disabled = false;
       }
     });
   </script>
