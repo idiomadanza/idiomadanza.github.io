@@ -7,6 +7,28 @@
   # Behebt den Build-Fehler: Zwingt Netlify dazu, Node.js Version 22 (statt 18) zu verwenden
   NODE_VERSION = "22.23.5"
 
+# ─── Weiterleitungen (301, dauerhaft) ───────────────────────────
+# Alte URLs, die noch in Bookmarks/Suchergebnissen stecken. Netlify wertet das
+# vor dem Ausliefern von dist/ aus — kein Client-Redirect nötig.
+# /team: die frühere Teamseite ist in /ueber-uns/ aufgegangen; der Team-Abschnitt
+# trägt dort die id="team" (Abschnitt „Die Gesichter hinter Idioma").
+[[redirects]]
+  from = "/team"
+  to = "/ueber-uns/#team"
+  status = 301
+
+[[redirects]]
+  from = "/team/"
+  to = "/ueber-uns/#team"
+  status = 301
+
+# /sitemap.xml: @astrojs/sitemap schreibt nach dist/ nur sitemap-index.xml und
+# sitemap-0.xml aus. Alte Verweise auf /sitemap.xml laufen hier auf die Datendatei.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-0.xml"
+  status = 301
+
 # ─── Security Headers ───────────────────────────────────────────
 # CSP wird als fester Header ausgeliefert. Astro statisch: Middleware-Header
 # erreichen Netlify nicht, deshalb ist netlify.toml hier die Source of Truth.
